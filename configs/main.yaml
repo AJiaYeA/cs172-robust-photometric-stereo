@@ -1,0 +1,58 @@
+# 阶段三初值，待合成样本验证。路径相对 FinalProject/。
+status: draft
+data:
+  root: data/pmsData
+  objects: [Ball, Cat, Pot1, Bear, Pot2, Buddha, Goblet, Reading, Cow, Harvest]
+  lights_per_object: 96
+  light_id_base: 1              # filenames.txt 的原始行号
+  normalize_directions: true
+  brightness: linear_rgb_mean   # 各通道先除以 65535 和对应光强，再取均值
+  clip_brightness: false
+  ground_truth: evaluation_only
+
+# 预留少光源实验参数。96 灯为独立的全灯基线，不参与重复抽样。
+sampling:
+  seed: 172
+  trials: 10
+  strategy: nested_permutation_prefix
+  subset_sizes: [72, 36, 24, 12, 8, 6, 3]
+
+# 每种方法只使用当前选中的 K 盏灯，灯号、图像和标定行同步。
+methods:
+  A:
+    name: ls
+    solver: numpy.linalg.lstsq
+  B:
+    name: trimmed_ls
+    q: 0.20                     # 每端删除 floor(q × K) 条
+    strong_q: 0.40
+    sort_by: [brightness, light_id]  # 均升序
+  C:
+    name: irls
+    initialize_from: A          # 使用保留反照率尺度的 g
+    loss: geman_mcclure
+    scale_source: initial_residual_mad
+    mad_factor: 1.4826
+    scale_floor: 0.001          # 先取下限，再乘 sigma_factor
+    sigma_factor: 2.5
+    relative_tolerance: 1.0e-4
+    relative_denominator_floor: 1.0e-12
+    max_iterations: 10
+
+solver:
+  dtype: float64
+  block_pixels: 4096            # 暂定的前景像素分块大小
+  min_valid_rows: 3
+  min_rank: 3
+  max_condition_number: 1.0e+6  # 二范数，超过上限判为退化
+  min_g_norm: 1.0e-12           # 必须严格大于此值
+  require_finite: true
+  fallback: {B: A, C: A}        # 同一灯组、同一像素
+  on_ls_failure: unsolved
+
+evaluation:
+  mask: foreground_and_valid_ground_truth
+  metric: mean_angular_error_deg
+  object_weighting: equal
+  include_fallback: true
+  exclude_ls_failures_for_all: true
