@@ -6,6 +6,7 @@ matplotlib==3.11.2
 numpy==2.5.5
 opencv-python-headless==5.1.0.95
 pandas==3.1.2
+pillow==13.0.0
 PyYAML==6.0.5
 scipy==1.18.1
 streamlit==1.69.0
@@ -30,7 +31,6 @@ kiwisolver==1.5.1
 MarkupSafe==3.0.4
 narwhals==2.31.0
 packaging==26.4
-pillow==13.0.0
 protobuf==7.37.1
 pyarrow==26.0.1
 pydeck==0.9.4
