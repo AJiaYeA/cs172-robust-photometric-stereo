@@ -4,5 +4,4 @@ __pycache__/
 .pytest_cache/
 /reference.md
 *.pdf
-/data/
 /tmp/stage2/

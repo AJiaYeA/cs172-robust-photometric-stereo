@@ -47,7 +47,8 @@ cs172-robust-photometric-stereo/
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe prepare_data.py  # 下载到本地，或在命令后加已有 DiLiGenT.zip 路径
+# 仓库已包含 data/。仅在数据缺失时运行下行，可在命令后加已有 DiLiGenT.zip 路径。
+# .\.venv\Scripts\python.exe prepare_data.py
 
 # 运行实验、追溯像素、验证结果
 .\.venv\Scripts\python.exe run_ls.py
