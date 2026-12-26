@@ -4,6 +4,7 @@
 
 当前项目架构
 
+```
 cs172-robust-photometric-stereo/
 ├── photometric/              # 核心算法包
 │   ├── __init__.py
@@ -37,6 +38,7 @@ cs172-robust-photometric-stereo/
 ├── plan.md                   # 八阶段实施计划
 ├── stage2.md                 # 阶段二工作记录
 └── .gitignore
+```
 
 在 `FinalProject` 目录下用 PowerShell 执行。已有环境和数据时可直接运行实验。
 
