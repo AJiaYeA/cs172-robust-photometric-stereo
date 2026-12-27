@@ -1,0 +1,25 @@
+{
+  "shape": [
+    320,
+    320
+  ],
+  "foreground_pixels": 58128,
+  "lights": 96,
+  "noise_sigma": 0.01,
+  "noise_seed": 1720,
+  "occluder_center": [
+    0.65,
+    0.4,
+    0.95
+  ],
+  "occluder_radius": 0.2,
+  "specular_gain": 0.5,
+  "specular_power": 60.0,
+  "specular_mask_threshold": 0.01,
+  "occlusion_fraction_mean": 0.03262824427699789,
+  "specular_fraction_mean": 0.11839173892100192,
+  "occlusion_any_fraction": 0.14031103770988165,
+  "specular_any_fraction": 0.3863886595100468,
+  "anomaly_union_fraction": 0.5024772914946325,
+  "figure_light": 14
+}

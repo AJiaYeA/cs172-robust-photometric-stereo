@@ -1,0 +1,82 @@
+{
+  "q": 0.2,
+  "strong_q": 0.4,
+  "objects": [
+    "Ball",
+    "Cat",
+    "Pot1",
+    "Bear",
+    "Pot2",
+    "Buddha",
+    "Goblet",
+    "Reading",
+    "Cow",
+    "Harvest"
+  ],
+  "summary": [
+    {
+      "method": "A",
+      "objects_used": 10,
+      "failed_objects": 0,
+      "mae_mean_deg": 15.464467076759258,
+      "mae_min_deg": 4.28949787800967,
+      "mae_max_deg": 30.546515224615604,
+      "mean_delta_vs_ls_deg": 0.0,
+      "median_delta_vs_ls_deg": 0.0,
+      "min_delta_vs_ls_deg": 0.0,
+      "max_delta_vs_ls_deg": 0.0,
+      "coverage_mean": 1.0,
+      "direct_rate_mean": 1.0,
+      "fallback_rate_mean": 0.0,
+      "effective_lights_mean": 96.0
+    },
+    {
+      "method": "B",
+      "objects_used": 10,
+      "failed_objects": 0,
+      "mae_mean_deg": 12.553067475677222,
+      "mae_min_deg": 2.2900194213340637,
+      "mae_max_deg": 26.45356966466983,
+      "mean_delta_vs_ls_deg": 2.9113996010820338,
+      "median_delta_vs_ls_deg": 2.8121145781658727,
+      "min_delta_vs_ls_deg": 1.0966780763922017,
+      "max_delta_vs_ls_deg": 5.855723125909039,
+      "coverage_mean": 1.0,
+      "direct_rate_mean": 1.0,
+      "fallback_rate_mean": 0.0,
+      "effective_lights_mean": 58.0
+    },
+    {
+      "method": "B_strong",
+      "objects_used": 10,
+      "failed_objects": 0,
+      "mae_mean_deg": 11.200475349660737,
+      "mae_min_deg": 1.6931777185265615,
+      "mae_max_deg": 22.23844430407436,
+      "mean_delta_vs_ls_deg": 4.263991727098518,
+      "median_delta_vs_ls_deg": 4.077692227644597,
+      "min_delta_vs_ls_deg": -1.2915530148976124,
+      "max_delta_vs_ls_deg": 10.382436984943759,
+      "coverage_mean": 1.0,
+      "direct_rate_mean": 1.0,
+      "fallback_rate_mean": 0.0,
+      "effective_lights_mean": 20.0
+    },
+    {
+      "method": "C",
+      "objects_used": 10,
+      "failed_objects": 0,
+      "mae_mean_deg": 12.795054399334807,
+      "mae_min_deg": 2.5217031724722667,
+      "mae_max_deg": 27.31829819794104,
+      "mean_delta_vs_ls_deg": 2.669412677424446,
+      "median_delta_vs_ls_deg": 2.436279115609391,
+      "min_delta_vs_ls_deg": 1.1700105057524608,
+      "max_delta_vs_ls_deg": 6.3233134307113765,
+      "coverage_mean": 1.0,
+      "direct_rate_mean": 1.0,
+      "fallback_rate_mean": 0.0,
+      "effective_lights_mean": 84.98229406506877
+    }
+  ]
+}

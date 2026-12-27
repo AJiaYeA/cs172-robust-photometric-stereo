@@ -59,6 +59,10 @@ class Scene:
     def directions(self):
         return np.stack([frame.direction for frame in self.frames])
 
+    @property
+    def light_ids(self):
+        return np.array([frame.number for frame in self.frames], dtype=np.int64)
+
     def brightness(self, pixel=None):
         """K x P linear intensities, in mask order or for one zero-based (x, y)."""
         if pixel is None:

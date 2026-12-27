@@ -1,4 +1,4 @@
-# Python 3.13
+# Python 3.12+（本项目在 3.12.7 下验证）
 --only-binary=:all:
 
 # Direct dependencies
