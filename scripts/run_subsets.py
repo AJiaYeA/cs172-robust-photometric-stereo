@@ -10,8 +10,13 @@ for _name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
 import argparse
 import csv
 import json
+import sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import matplotlib
 matplotlib.use("Agg")
@@ -30,7 +35,6 @@ from photometric.subset_design import (
     sample_key,
 )
 
-ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "pmsData"
 FULL = ROOT / "results" / "full"
 RESULTS = ROOT / "results" / "subsets"

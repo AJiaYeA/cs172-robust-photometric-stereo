@@ -49,4 +49,4 @@ B 在每种情况下保留 8 盏，排序结果与独立按 `(亮度, 灯号)` �
 [合成球面参数检查](results/synthetic/parameter_check.csv) 在无噪声/加噪的漫反射、遮挡、高光和叠加合成样本上扫描了 `q ∈ {0.1,0.2,0.3,0.4}` 与 `σ 因子 ∈ {1.5,2.5,4}`。扫描显示更强的截尾和更小的尺度因子通常还能继续降低合成误差；本项目按计划保留预注册的主设置 `q=0.20`、`σ 因子=2.5`，并把 `q=0.40` 作为强截尾对照单列。实拍参数没有用真值挑选。
 
 核心代码：[photometric/robust.py](photometric/robust.py)、[photometric/ls.py](photometric/ls.py)、
-[photometric/validation.py](photometric/validation.py)。运行 `run_stage3.py` 可重算单像素表。
+[photometric/validation.py](photometric/validation.py)。运行 [`scripts/run_stage3.py`](scripts/run_stage3.py) 可重算单像素表。

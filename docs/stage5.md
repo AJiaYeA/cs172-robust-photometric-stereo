@@ -29,13 +29,13 @@
 - C 的 Δ 范围 +1.1700° 到 +6.3233°，在 Reading 上优于两种截尾。
 - 公开 L2 LS 的十物体均值为 15.39°，本项目 LS 为 15.4645°；差异来自
   RGB 均值而非 MATLAB `rgb2gray`、未做灰度裁剪以及光向单位化，已在
-  [阶段二](stage2.md)用 `sampleCodeBaseline` 对照核验。
+  [阶段二](../stage2.md)用 `sampleCodeBaseline` 对照核验。
 
 完整逐物体、逐方法统计（含条件数、有效灯数、回退/无解、覆盖率）见
-[full.csv](results/full/full.csv)，十物体等权汇总见
-[full_summary.csv](results/full/full_summary.csv)。96 灯下所有方法都是独立求解，
+[full.csv](../results/full/full.csv)，十物体等权汇总见
+[full_summary.csv](../results/full/full_summary.csv)。96 灯下所有方法都是独立求解，
 因此只比较三种方法均独立成功的附表
-[full_direct.csv](results/full/full_direct.csv) 与主表数值相同。
+[full_direct.csv](../results/full/full_direct.csv) 与主表数值相同。
 
 ## Bear 前 20 帧敏感性
 
@@ -49,7 +49,7 @@ Bear 的 1–20 帧与 21–96 帧分开检查，21–96 帧另列：
 
 前 20 帧的 LS 误差明显更高，且 B(q=0.40) 的条件数均值达到 2833.9；
 去掉这 20 帧后，强截尾从退化变为改善。完整结果见
-[full_bear_sensitivity.csv](results/full/full_bear_sensitivity.csv)。
+[full_bear_sensitivity.csv](../results/full/full_bear_sensitivity.csv)。
 
 ## 固定总删除量的暗端 / 亮端对照
 
@@ -65,14 +65,14 @@ Bear 的 1–20 帧与 21–96 帧分开检查，21–96 帧另列：
 只删暗端平均退化，只删亮端多数改善，两端都删最好。这组结果只说明实拍图上
 亮端包含更多高光类异常、暗端包含部分有效阴影信息；阴影和高光的因果归因以
 [阶段四](stage4.md)的受控球面实验为准。逐物体结果见
-[full_delete_variants.csv](results/full/full_delete_variants.csv)。
+[full_delete_variants.csv](../results/full/full_delete_variants.csv)。
 
 ## 图
 
-![十物体 96 灯误差与改善](results/full/objects_summary.png)
+![十物体 96 灯误差与改善](../results/full/objects_summary.png)
 
-![同等删除总量下的暗端/亮端对照](results/full/delete_variants.png)
+![同等删除总量下的暗端/亮端对照](../results/full/delete_variants.png)
 
 每个物体还输出一张 `results/full/<object>/overview.png`，包含输入图、真值、
 四种法向、四种误差图和三张以 0° 为中心的改善图，例如
-[Ball 对照图](results/full/ball/overview.png)。运行 `run_full.py` 可重算本阶段。
+[Ball 对照图](../results/full/ball/overview.png)。运行 [`scripts/run_full.py`](../scripts/run_full.py) 可重算本阶段。

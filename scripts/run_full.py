@@ -2,7 +2,12 @@
 
 import csv
 import json
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import matplotlib
 matplotlib.use("Agg")
@@ -20,7 +25,6 @@ from photometric.robust import (
 )
 from photometric.plots import ERROR_LIMIT
 
-ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "pmsData"
 RESULTS = ROOT / "results" / "full"
 METHODS = ("A", "B", "B_strong", "C")

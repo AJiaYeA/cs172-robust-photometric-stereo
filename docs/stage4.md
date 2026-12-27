@@ -1,6 +1,6 @@
 # 阶段四 · 合成球面上的阴影与高光分离
 
-用 [photometric/synthetic.py](photometric/synthetic.py) 渲染已知法向、反照率和光向的球面。
+用 [photometric/synthetic.py](../photometric/synthetic.py) 渲染已知法向、反照率和光向的球面。
 球面图像 320 × 320，前景 58,128 像素；光向取 Ball 的 96 盏标定灯；反照率为
 `0.55 + 0.10 sin(2.7u) cos(2.1v)`；固定视向为 `(0, 0, 1)`。
 遮挡物是固定在球面前方的球体（中心 `(0.65, 0.40, 0.95)`，半径 `0.20`），
@@ -41,18 +41,18 @@
   遮挡、高光、叠加的 LS 误差分别为 5.15°、5.25°、8.56°。
 - 负值线性对照的 A、C 误差都在 `10⁻⁸` 度量级，验证了光向、法向和 g 的求解精度。
 
-结果文件：[errors.csv](results/synthetic/errors.csv)、
-[parameter_check.csv](results/synthetic/parameter_check.csv)、
-[anomaly_masks.npz](results/synthetic/anomaly_masks.npz)（逐灯遮挡与高光位置）、
-[summary.json](results/synthetic/summary.json)。
+结果文件：[errors.csv](../results/synthetic/errors.csv)、
+[parameter_check.csv](../results/synthetic/parameter_check.csv)、
+[anomaly_masks.npz](../results/synthetic/anomaly_masks.npz)（逐灯遮挡与高光位置）、
+[summary.json](../results/synthetic/summary.json)。
 
 对照图：
 
-![球面四组观测](results/synthetic/sphere_groups.png)
+![球面四组观测](../results/synthetic/sphere_groups.png)
 
-![叠加异常误差图](results/synthetic/error_maps_both.png)
+![叠加异常误差图](../results/synthetic/error_maps_both.png)
 
-![按异常类型分组的误差](results/synthetic/error_bars.png)
+![按异常类型分组的误差](../results/synthetic/error_bars.png)
 
-[anomaly_by_light.png](results/synthetic/anomaly_by_light.png) 给出每盏灯的遮挡面积与高光面积，
-可见遮挡物影子随光向移动，而高光位置也随光向改变。运行 `run_synthetic.py` 可重算。
+[anomaly_by_light.png](../results/synthetic/anomaly_by_light.png) 给出每盏灯的遮挡面积与高光面积，
+可见遮挡物影子随光向移动，而高光位置也随光向改变。运行 [`scripts/run_synthetic.py`](../scripts/run_synthetic.py) 可重算。

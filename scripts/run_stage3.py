@@ -1,7 +1,12 @@
 """Stage 3 checks: the 12-light single-pixel example and its diagnostics."""
 
 import csv
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import numpy as np
 
@@ -16,7 +21,6 @@ from photometric.validation import (
     run_single_pixel,
 )
 
-ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results" / "stage3"
 q_names = {"A": "", "B": "0.20", "B_strong": "0.40", "C": "GM-IRLS"}
 

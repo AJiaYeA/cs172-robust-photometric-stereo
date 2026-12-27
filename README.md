@@ -38,16 +38,24 @@ cs172-robust-photometric-stereo/
 │   ├── test_robust.py
 │   └── test_subsets.py
 │
+├── scripts/                  # 本次新增的实验入口
+│   ├── run_stage3.py         # 阶段三：单像素核验
+│   ├── run_synthetic.py      # 阶段四：合成球面
+│   ├── run_full.py           # 阶段五：96 灯十物体
+│   └── run_subsets.py        # 阶段六：少灯、R 与 12 灯方向组
+│
+├── docs/                     # 本次新增的阶段记录
+│   ├── stage4.md
+│   ├── stage5.md
+│   └── stage6.md
+│
 ├── configs/main.yaml         # 主配置（已由合成样本检验）
 ├── prepare_data.py           # 数据准备入口
 ├── run_ls.py                 # 阶段二：LS 基线 / 单像素追溯
-├── run_stage3.py             # 阶段三：单像素核验
-├── run_synthetic.py          # 阶段四：合成球面
-├── run_full.py               # 阶段五：96 灯十物体
-├── run_subsets.py            # 阶段六：少灯、R 与 12 灯方向组
 ├── requirements.txt
 ├── plan.md
-├── stage2.md ... stage6.md   # 各阶段记录
+├── stage2.md
+├── stage3.md
 └── .gitignore
 ```
 
@@ -67,22 +75,22 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe run_ls.py pixel Ball 308 264
 
 # 阶段三：12 灯单像素核验
-.\.venv\Scripts\python.exe run_stage3.py
+.\.venv\Scripts\python.exe scripts\run_stage3.py
 
 # 阶段四：合成球面
-.\.venv\Scripts\python.exe run_synthetic.py
+.\.venv\Scripts\python.exe scripts\run_synthetic.py
 
 # 阶段五：96 灯十物体
-.\.venv\Scripts\python.exe run_full.py
+.\.venv\Scripts\python.exe scripts\run_full.py
 
 # 阶段六：少灯、等量随机保留、12 灯方向组
-.\.venv\Scripts\python.exe run_subsets.py --workers 10
+.\.venv\Scripts\python.exe scripts\run_subsets.py --workers 10
 
 # 全部单元测试
 .\.venv\Scripts\python.exe -m unittest discover -s tests
 ```
 
-`run_subsets.py` 在 Windows 上用多进程并行处理十个物体；可改为 `--workers 1` 顺序运行。
+`scripts/run_subsets.py` 在 Windows 上用多进程并行处理十个物体；可改为 `--workers 1` 顺序运行。
 在 96 灯这一档，A、B、C 与强截尾结果直接复用阶段五的 `results/full/full.csv` 和
 `results/full/<object>/A_96.npz`，只对 R 重复抽样；K<96 的 A/B/C/R 都按当前灯组重算。
 
@@ -99,7 +107,7 @@ py -3.12 -m venv .venv
 | 阶段五 Bear | 21–96 帧下 A 9.0628°，B 6.6178°，B(q=0.40) 6.2436°，C 6.4930° |
 | 阶段六 | B(q=0.20) 的收益从 96 灯的 +2.91° 降到 8 灯的 +1.11°、6 灯的 +0.10°，3 灯持平；随机保留 R 多数情况下不如 A；没有相邻灯数档同时达到预设的 8 次改善/8 次退化阈值 |
 
-详细记录：[阶段二](stage2.md)、[阶段三](stage3.md)、[阶段四](stage4.md)、
-[阶段五](stage5.md)、[阶段六](stage6.md)。
+详细记录：[阶段二](stage2.md)、[阶段三](stage3.md)、[阶段四](docs/stage4.md)、
+[阶段五](docs/stage5.md)、[阶段六](docs/stage6.md)。
 
 数据获取说明见 [prepare_data.py](prepare_data.py)；仓库已包含 `data/`，通常不需要重新下载。

@@ -4,7 +4,7 @@
 
 用 `numpy.random.default_rng(172)` 生成 10 份独立的 96 灯排列，每份依次取前
 `72, 36, 24, 12, 8, 6, 3` 盏。10 份排列与 R 的抽样灯号保存在
-[subsets.json](results/subsets.json)（R 发生器种子 1720）。每个灯组的图像、
+[subsets.json](../results/subsets.json)（R 发生器种子 1720）。每个灯组的图像、
 光向、光强和灯号同步选取，B 与 C 都在当前 K 灯内重新排序和重新加权。
 
 96 灯的 A、B(q=0.20、0.40) 和 C 直接复用[阶段五](stage5.md)的
@@ -41,7 +41,7 @@
   `[65, 67, 68, 72]`，Ball 标定下条件数为 3.8×10⁴（尚未触发 10⁶ 回退），
   该次 R 的十物体平均误差达到 87.1°，把 A−R 的标准差从个位度拉高到 22.0°。
 - **候选转折区间**：按计划预先约定的“较高灯数至少 8 次改善、较低灯数至少 8 次退化”，
-  没有任何相邻两档同时满足，[transitions.json](results/subsets/transitions.json) 为空。
+  没有任何相邻两档同时满足，[transitions.json](../results/subsets/transitions.json) 为空。
   最接近的是 K=8→6：K=8 为 10/0 次改善/退化，K=6 为 6/4，尚未形成 8 次以上退化；
   K=6→3 则走向持平。这里不强行给出统一临界灯数，只报告收益在 K≈8–6 之间明显收窄。
 - 实际保留数（K=96, 72, 36, 24, 12, 8, 6, 3）：B/R 在 q=0.20 为
@@ -70,32 +70,32 @@
 
 集中组平均夹角只有 12.97°，条件数约 9.94，A 误差 18.05°；分散组条件数 2.89、
 平均夹角 42.19°、A 误差 15.52°。保留的灯过于集中会损失法向精度，也会压缩 B、C 的
-干预空间。随机组介于两者之间。图为 Ball 第 1 次抽样（[方向图](results/subsets/directions_k12.png)、
-[几何与误差对比](results/subsets/directions_k12_metrics.png)）；逐物体逐抽样见
-[k12_directions.csv](results/subsets/k12_directions.csv) 与
-[k12_groups.json](results/subsets/k12_groups.json)。
+干预空间。随机组介于两者之间。图为 Ball 第 1 次抽样（[方向图](../results/subsets/directions_k12.png)、
+[几何与误差对比](../results/subsets/directions_k12_metrics.png)）；逐物体逐抽样见
+[k12_directions.csv](../results/subsets/k12_directions.csv) 与
+[k12_groups.json](../results/subsets/k12_groups.json)。
 
-![K=12 方向分布](results/subsets/directions_k12.png)
+![K=12 方向分布](../results/subsets/directions_k12.png)
 
-![K=12 几何与误差](results/subsets/directions_k12_metrics.png)
+![K=12 几何与误差](../results/subsets/directions_k12_metrics.png)
 
 ## 图与表
 
-![收益曲线](results/subsets/benefit_curves.png)
+![收益曲线](../results/subsets/benefit_curves.png)
 
-![等量删灯分解](results/subsets/decomposition.png)
+![等量删灯分解](../results/subsets/decomposition.png)
 
-![回退率](results/subsets/fallback_rates.png)
+![回退率](../results/subsets/fallback_rates.png)
 
-逐物体曲线见 [per_object_benefit.png](results/subsets/per_object_benefit.png)。
+逐物体曲线见 [per_object_benefit.png](../results/subsets/per_object_benefit.png)。
 数值表：
 
-- [subsets.csv](results/subsets.csv)：4,800 行逐物体、逐试次、逐灯数、逐方法结果；
-- [subsets_summary.csv](results/subsets/subsets_summary.csv)：各灯数的 MAE、保留数、
+- [subsets.csv](../results/subsets.csv)：4,800 行逐物体、逐试次、逐灯数、逐方法结果；
+- [subsets_summary.csv](../results/subsets/subsets_summary.csv)：各灯数的 MAE、保留数、
   有效灯数和回退率；
-- [subsets_pairs.csv](results/subsets/subsets_pairs.csv)：A−R、R−B、A−B、A−C
+- [subsets_pairs.csv](../results/subsets/subsets_pairs.csv)：A−R、R−B、A−B、A−C
   的均值、标准差和正/负/持平次数；
-- [subsets_object_summary.csv](results/subsets/subsets_object_summary.csv)：各物体曲线数据。
+- [subsets_object_summary.csv](../results/subsets/subsets_object_summary.csv)：各物体曲线数据。
 
-运行 `run_subsets.py --workers 10` 可复跑本阶段；96 灯只复用不重算，其余
+运行 [`scripts/run_subsets.py`](../scripts/run_subsets.py) `--workers 10` 可复跑本阶段；96 灯只复用不重算，其余
 `K<96` 的 A/B/C 与 96 灯的 R 按固定种子重算。
