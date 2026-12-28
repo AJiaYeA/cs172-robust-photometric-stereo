@@ -2,62 +2,30 @@
 
 使用 [DiLiGenT 单视角主包](https://sites.google.com/site/photometricstereodata/single)（[Shi 等，TPAMI 2019](https://doi.org/10.1109/TPAMI.2018.2799222)），比较普通最小二乘、亮度截尾和 Geman–McClure IRLS 对阴影、高光的鲁棒性。
 
-当前项目完成到[计划](plan.md)的阶段六（Demo 之前的全部实验）。
+[项目计划](docs/plan.md) · [LS 基线](docs/stage2.md) · [鲁棒算法](docs/stage3.md) · [合成球面](docs/stage4.md) · [96 灯实验](docs/stage5.md) · [少灯实验](docs/stage6.md)
+
+## 运行交互演示
+
+按下方说明配置好 Python 环境后，在项目根目录执行
+
+~~~powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+~~~
+
+演示案例保存在 [demo_cases.json](results/demo_cases.json)，可用 [run_demo_cases.py](scripts/run_demo_cases.py) 重新生成。
 
 ## 项目结构
 
-```
-cs172-robust-photometric-stereo/
-├── photometric/              # 核心算法包
-│   ├── diligent.py           # 数据读取与预处理
-│   ├── ls.py                 # 普通最小二乘与失败原因
-│   ├── robust.py             # B、C、R、回退与逐灯诊断
-│   ├── metrics.py            # 法向评测与角误差
-│   ├── plots.py              # 阶段二绘图
-│   ├── config.py             # YAML 配置
-│   ├── synthetic.py          # 合成球面、遮挡与高光
-│   ├── validation.py         # 12 灯单像素算例
-│   └── subset_design.py      # 少灯排列、随机保留与 12 灯方向组
-│
-├── data/
-│   ├── pmsData/              # 10 个物体的原始数据
-│   └── estNormalNonLambert/  # 官方参考法向
-│
-├── results/
-│   ├── ls/                   # 阶段二 LS 基线与 Ball 图
-│   ├── stage3/               # 单像素诊断
-│   ├── synthetic/            # 阶段四球面误差、掩膜与图
-│   ├── full/                 # 阶段五 96 灯结果与十组对照图
-│   ├── subsets/              # 阶段六曲线、方向图和汇总
-│   ├── subsets.json          # 10 份排列与 R 抽样灯号
-│   └── subsets.csv           # 阶段六逐物体逐试次结果
-│
-├── tests/
-│   ├── test_core.py
-│   ├── test_diligent.py
-│   ├── test_robust.py
-│   └── test_subsets.py
-│
-├── scripts/                  # 本次新增的实验入口
-│   ├── run_stage3.py         # 阶段三：单像素核验
-│   ├── run_synthetic.py      # 阶段四：合成球面
-│   ├── run_full.py           # 阶段五：96 灯十物体
-│   └── run_subsets.py        # 阶段六：少灯、R 与 12 灯方向组
-│
-├── docs/                     # 本次新增的阶段记录
-│   ├── stage4.md
-│   ├── stage5.md
-│   └── stage6.md
-│
-├── configs/main.yaml         # 主配置（已由合成样本检验）
-├── prepare_data.py           # 数据准备入口
-├── run_ls.py                 # 阶段二：LS 基线 / 单像素追溯
-├── requirements.txt
-├── plan.md
-├── stage2.md
-├── stage3.md
-└── .gitignore
-```
+| 路径 | 内容 |
+|---|---|
+| [docs/](docs/) | 项目计划与各阶段实验记录 |
+| [configs/main.yaml](configs/main.yaml) | 算法参数与实验配置 |
+| [photometric/](photometric/) | 数据读取、法向估计、评测与可视化 |
+| [data/](data/) | DiLiGenT 原始数据与官方参考法向 |
+| [scripts/](scripts/) | 实验及演示案例生成脚本 |
+| [results/](results/) | 评测表格、法向数组、对照图与演示案例 |
+| [app.py](app.py) | 阶段七 Streamlit 交互演示 |
+| [tests/](tests/) | 核心算法、数据读取、少灯实验与演示测试 |
 
 ## 环境与复现
 
@@ -71,8 +39,8 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip check
 
 # 阶段二：LS 基线、单像素追溯
-.\.venv\Scripts\python.exe run_ls.py
-.\.venv\Scripts\python.exe run_ls.py pixel Ball 308 264
+.\.venv\Scripts\python.exe scripts/run_ls.py
+.\.venv\Scripts\python.exe scripts/run_ls.py pixel Ball 308 264
 
 # 阶段三：12 灯单像素核验
 .\.venv\Scripts\python.exe scripts\run_stage3.py
@@ -107,7 +75,4 @@ py -3.12 -m venv .venv
 | 阶段五 Bear | 21–96 帧下 A 9.0628°，B 6.6178°，B(q=0.40) 6.2436°，C 6.4930° |
 | 阶段六 | B(q=0.20) 的收益从 96 灯的 +2.91° 降到 8 灯的 +1.11°、6 灯的 +0.10°，3 灯持平；随机保留 R 多数情况下不如 A；没有相邻灯数档同时达到预设的 8 次改善/8 次退化阈值 |
 
-详细记录：[阶段二](stage2.md)、[阶段三](stage3.md)、[阶段四](docs/stage4.md)、
-[阶段五](docs/stage5.md)、[阶段六](docs/stage6.md)。
-
-数据获取说明见 [prepare_data.py](prepare_data.py)；仓库已包含 `data/`，通常不需要重新下载。
+数据获取说明见 [prepare_data.py](scripts/prepare_data.py)；仓库已包含 `data/`，通常不需要重新下载。

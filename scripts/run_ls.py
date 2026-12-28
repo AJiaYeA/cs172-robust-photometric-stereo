@@ -8,11 +8,13 @@ import sys
 import numpy as np
 from scipy.io import loadmat
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
 from photometric.diligent import OBJECTS, load_scene
 from photometric.ls import solve_ls
 from photometric.metrics import error_map
 
-ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 RESULTS = ROOT / "results" / "ls"
 

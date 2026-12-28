@@ -3,5 +3,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 /reference.md
+/docs/reference.md
 *.pdf
 /tmp/stage2/

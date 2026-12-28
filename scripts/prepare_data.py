@@ -7,7 +7,7 @@ import shutil
 from urllib.request import urlopen
 from zipfile import ZipFile
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "tmp" / "stage2" / "DiLiGenT.zip"
 URL = ("https://drive.usercontent.google.com/download?"
        "id=1EgC3x8daOWL4uQmc6c4nXVe4mdAMJVfg&export=download&confirm=t")

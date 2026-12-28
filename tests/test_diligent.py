@@ -13,7 +13,7 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 PMS = DATA / "pmsData"
 
 
-@unittest.skipUnless(PMS.is_dir(), "Run prepare_data.py to enable DiLiGenT checks")
+@unittest.skipUnless(PMS.is_dir(), "Run scripts/prepare_data.py to enable DiLiGenT checks")
 class DiLiGenTTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

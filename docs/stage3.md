@@ -1,7 +1,7 @@
 # 阶段三 · 鲁棒估计、回退与边界验证
 
 实现 A、B、C 和阶段六使用的固定子集 LS（R）。配置写在
-[configs/main.yaml](configs/main.yaml)，参数在合成球面上检验后再用于实拍。
+[configs/main.yaml](../configs/main.yaml)，参数在合成球面上检验后再用于实拍。
 
 ## 实现
 
@@ -22,8 +22,8 @@
 `44, 46, 14, 83, 18, 70, 85, 13, 34, 68, 71, 20` 行，`n=(0,0,1)`，
 `y_j = l_j·n + 0.005 sin(j)`）；这 12 盏正好是阶段六第 1 次排列的前 12 盏。
 四组分别保留原值、第 1 条置零、第 2 条加 0.7、
-两者同时施加。逐灯结果见 [single_pixel.csv](results/stage3/single_pixel.csv)，
-汇总见 [single_pixel_summary.csv](results/stage3/single_pixel_summary.csv)。
+两者同时施加。逐灯结果见 [single_pixel.csv](../results/stage3/single_pixel.csv)，
+汇总见 [single_pixel_summary.csv](../results/stage3/single_pixel_summary.csv)。
 
 | 输入 | A | B | B(q=0.40) | C |
 |---|---:|---:|---:|---:|
@@ -46,7 +46,7 @@ B 在每种情况下保留 8 盏，排序结果与独立按 `(亮度, 灯号)` �
 
 ## 参数确认
 
-[合成球面参数检查](results/synthetic/parameter_check.csv) 在无噪声/加噪的漫反射、遮挡、高光和叠加合成样本上扫描了 `q ∈ {0.1,0.2,0.3,0.4}` 与 `σ 因子 ∈ {1.5,2.5,4}`。扫描显示更强的截尾和更小的尺度因子通常还能继续降低合成误差；本项目按计划保留预注册的主设置 `q=0.20`、`σ 因子=2.5`，并把 `q=0.40` 作为强截尾对照单列。实拍参数没有用真值挑选。
+[合成球面参数检查](../results/synthetic/parameter_check.csv) 在无噪声/加噪的漫反射、遮挡、高光和叠加合成样本上扫描了 `q ∈ {0.1,0.2,0.3,0.4}` 与 `σ 因子 ∈ {1.5,2.5,4}`。扫描显示更强的截尾和更小的尺度因子通常还能继续降低合成误差；本项目按计划保留预注册的主设置 `q=0.20`、`σ 因子=2.5`，并把 `q=0.40` 作为强截尾对照单列。实拍参数没有用真值挑选。
 
-核心代码：[photometric/robust.py](photometric/robust.py)、[photometric/ls.py](photometric/ls.py)、
-[photometric/validation.py](photometric/validation.py)。运行 [`scripts/run_stage3.py`](scripts/run_stage3.py) 可重算单像素表。
+核心代码：[photometric/robust.py](../photometric/robust.py)、[photometric/ls.py](../photometric/ls.py)、
+[photometric/validation.py](../photometric/validation.py)。运行 [`scripts/run_stage3.py`](../scripts/run_stage3.py) 可重算单像素表。

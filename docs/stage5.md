@@ -29,7 +29,7 @@
 - C 的 Δ 范围 +1.1700° 到 +6.3233°，在 Reading 上优于两种截尾。
 - 公开 L2 LS 的十物体均值为 15.39°，本项目 LS 为 15.4645°；差异来自
   RGB 均值而非 MATLAB `rgb2gray`、未做灰度裁剪以及光向单位化，已在
-  [阶段二](../stage2.md)用 `sampleCodeBaseline` 对照核验。
+  [阶段二](stage2.md)用 `sampleCodeBaseline` 对照核验。
 
 完整逐物体、逐方法统计（含条件数、有效灯数、回退/无解、覆盖率）见
 [full.csv](../results/full/full.csv)，十物体等权汇总见

@@ -1,0 +1,106 @@
+{
+  "note": "Pixels are the worst foreground pixels (max angular error) in each case.",
+  "improved": [
+    {
+      "object": "Reading",
+      "K": 96,
+      "trial": 1,
+      "method": "B",
+      "q": "0.20",
+      "delta": 5.85572313,
+      "x": 371,
+      "y": 346,
+      "pixel_error": 134.71446780327403
+    },
+    {
+      "object": "Cow",
+      "K": 96,
+      "trial": 1,
+      "method": "B_strong",
+      "q": "0.40",
+      "delta": 10.38243698,
+      "x": 216,
+      "y": 252,
+      "pixel_error": 100.2017103657272
+    },
+    {
+      "object": "Reading",
+      "K": 96,
+      "trial": 1,
+      "method": "C",
+      "q": "GM-IRLS",
+      "delta": 6.32331343,
+      "x": 371,
+      "y": 346,
+      "pixel_error": 136.30303102182253
+    },
+    {
+      "object": "Harvest",
+      "K": 6,
+      "trial": 1,
+      "method": "B",
+      "q": "0.20",
+      "delta": 0.884101849,
+      "x": 396,
+      "y": 304,
+      "pixel_error": 162.63319779582667
+    },
+    {
+      "object": "Reading",
+      "K": 12,
+      "trial": 1,
+      "method": "B",
+      "q": "0.20",
+      "delta": 3.539772007,
+      "x": 387,
+      "y": 339,
+      "pixel_error": 154.6832367780994
+    },
+    {
+      "object": "Cow",
+      "K": 12,
+      "trial": 1,
+      "method": "B",
+      "q": "0.40",
+      "delta": 2.2568496070000004,
+      "x": 227,
+      "y": 330,
+      "pixel_error": 124.36166009344802
+    }
+  ],
+  "degraded": [
+    {
+      "object": "Bear",
+      "K": 96,
+      "trial": 1,
+      "method": "B_strong",
+      "q": "0.40",
+      "delta": -1.29155301,
+      "x": 306,
+      "y": 350,
+      "pixel_error": 106.65044547371211
+    },
+    {
+      "object": "Bear",
+      "K": 6,
+      "trial": 1,
+      "method": "B",
+      "q": "0.20",
+      "delta": -1.7128633560000002,
+      "x": 358,
+      "y": 222,
+      "pixel_error": 157.2405665149067
+    },
+    {
+      "object": "Bear",
+      "K": 12,
+      "trial": 1,
+      "method": "B",
+      "q": "0.40",
+      "delta": -4.116663966,
+      "x": 210,
+      "y": 357,
+      "pixel_error": 111.46093660373184
+    }
+  ]
+}
