@@ -32,7 +32,7 @@ methods:
     name: irls
     initialize_from: A          # 使用保留反照率尺度的 g
     loss: geman_mcclure
-    scale_source: initial_residual_mad
+    scale_source: per_iteration_residual_mad  # 每轮根据当前残差的 MAD 重新计算尺度
     mad_factor: 1.4826
     scale_floor: 0.001          # 先取下限，再乘 sigma_factor
     sigma_factor: 2.5

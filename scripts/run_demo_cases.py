@@ -1,7 +1,7 @@
 """Build results/demo_cases.json from the stage-5 and stage-6 tables.
 
 Selects improved and degraded (object, K, trial, method) cases and locates the
-worst/best foreground pixel in each case's error map.
+largest matching change in angular error in each case's error map.
 """
 
 import json
@@ -36,7 +36,7 @@ def light_ids_for(K, trial, design):
     return tuple(int(v) for v in design["permutations"][trial - 1]["lights"][:K])
 
 
-def pick_pixel(name, K, trial, method, design, config):
+def pick_pixel(name, K, trial, method, design, config, tag):
     ids = light_ids_for(K, trial, design)
     scene = load_scene(DATA, name, light_ids=list(ids) if K != 96 else None)
     Y = scene.brightness()
@@ -47,12 +47,20 @@ def pick_pixel(name, K, trial, method, design, config):
                             strong_q=strong_q,
                             block_pixels=int(config["solver"]["block_pixels"]),
                             irls_options=irls)
-    errors = angular_error(results[method].normals, scene.truth[scene.mask])
-    common = scene.eval_mask[scene.mask] & results["A"].valid & results[method].valid
-    scored = np.where(common, errors, np.nan)
-    flat = np.nanargmax(scored)
+    truth = scene.truth[scene.mask]
+    err_a = angular_error(results["A"].normals, truth)
+    err_m = angular_error(results[method].normals, truth)
+    common = (scene.eval_mask[scene.mask] & results["A"].valid
+              & results[method].direct & np.isfinite(err_a) & np.isfinite(err_m))
+    if tag not in ("improved", "degraded"):
+        raise ValueError(f"Unknown tag: {tag}")
+    score = err_a - err_m if tag == "improved" else err_m - err_a
+    candidates = common & (score > 0)
+    if not candidates.any():
+        raise ValueError(f"No {tag} pixel for {name} K={K} trial={trial} {method}")
+    flat = np.argmax(np.where(candidates, score, -np.inf))
     ys, xs = np.where(scene.mask)
-    return int(xs[flat]), int(ys[flat]), float(scored[flat])
+    return int(xs[flat]), int(ys[flat]), float(err_m[flat])
 
 
 def main():
@@ -87,22 +95,22 @@ def main():
             if sub.empty:
                 continue
             by_obj = sub.groupby("object")["delta_vs_ls_deg"].mean().sort_values()
-            for obj, delta in by_obj.head(1).items():
-                if delta < 0:
-                    trial = int(sub[sub["object"] == obj]["trial"].iloc[0])
-                    degraded.append({
-                        "object": obj, "K": K, "trial": trial,
-                        "method": "B", "q": q, "delta": float(delta),
-                    })
-            for obj, delta in by_obj.tail(1).items():
-                if delta > 0:
-                    trial = int(sub[sub["object"] == obj]["trial"].iloc[0])
-                    improved.append({
-                        "object": obj, "K": K, "trial": trial,
-                        "method": "B", "q": q, "delta": float(delta),
-                    })
+            method = "B_strong" if q == "0.40" else "B"
+            for obj, sign, cases in ((by_obj.index[0], -1, degraded),
+                                     (by_obj.index[-1], 1, improved)):
+                mean = by_obj.loc[obj]
+                if sign * mean <= 0:
+                    continue
+                matching = sub[(sub["object"] == obj) & (sub["delta_vs_ls_deg"] * sign > 0)]
+                idx = (matching["delta_vs_ls_deg"] - mean).abs().idxmin()
+                row = matching.loc[idx]
+                cases.append({
+                    "object": obj, "K": K, "trial": int(row["trial"]),
+                    "method": method, "q": q, "delta": float(row["delta_vs_ls_deg"]),
+                    "mean_delta": float(mean),
+                })
 
-    def finalize(items):
+    def finalize(items, tag):
         output = []
         seen = set()
         for item in items:
@@ -111,14 +119,14 @@ def main():
                 continue
             seen.add(key)
             x, y, err = pick_pixel(item["object"], item["K"], item["trial"],
-                                   item["method"], design, config)
+                                   item["method"], design, config, tag)
             output.append({**item, "x": x, "y": y, "pixel_error": err})
         return output
 
     payload = {
-        "note": "Pixels are the worst foreground pixels (max angular error) in each case.",
-        "improved": finalize(improved),
-        "degraded": finalize(degraded),
+        "note": "Pixels maximize the indicated angular error change vs LS among direct estimates.",
+        "improved": finalize(improved, "improved"),
+        "degraded": finalize(degraded, "degraded"),
     }
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
                    encoding="utf-8")

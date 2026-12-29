@@ -4,6 +4,8 @@
 
 [项目计划](docs/plan.md) · [LS 基线](docs/stage2.md) · [鲁棒算法](docs/stage3.md) · [合成球面](docs/stage4.md) · [96 灯实验](docs/stage5.md) · [少灯实验](docs/stage6.md)
 
+首次阅读可从[项目贡献与实验分析](docs/contribution.md)开始。下文用 A 表示普通最小二乘（LS），B 表示按亮度两端各截去比例 q 的观测后再做 LS，C 表示 Geman–McClure IRLS，R 表示与 B 保留相同观测数量的随机对照。
+
 ## 运行交互演示
 
 按下方说明配置好 Python 环境后，在项目根目录执行
@@ -12,7 +14,9 @@
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ~~~
 
-演示案例保存在 [demo_cases.json](results/demo_cases.json)，可用 [run_demo_cases.py](scripts/run_demo_cases.py) 重新生成。
+选择改善或退化案例后，可逐灯查看所选像素的亮度、残差和权重。预设像素从直接求解成功的结果中选取，突出相对 LS 改善或退化最大的情况。判断整体表现请查看物体的平均角误差。
+
+演示案例保存在 [demo_cases.json](results/demo_cases.json)，可在完成少灯实验后用 [run_demo_cases.py](scripts/run_demo_cases.py) 重新生成。
 
 ## 项目结构
 
@@ -54,6 +58,9 @@ py -3.12 -m venv .venv
 # 阶段六：少灯、等量随机保留、12 灯方向组
 .\.venv\Scripts\python.exe scripts\run_subsets.py --workers 10
 
+# 重新生成交互演示案例
+.\.venv\Scripts\python.exe scripts\run_demo_cases.py
+
 # 全部单元测试
 .\.venv\Scripts\python.exe -m unittest discover -s tests
 ```
@@ -66,6 +73,8 @@ py -3.12 -m venv .venv
 `--lights 44 46 14` 指定灯号（从 1 起）。
 
 ## 主要结果
+
+平均角误差越小越好。收益按 LS 误差减去对照方法误差计算，正值表示改善。原始结果见[合成球面](results/synthetic/errors.csv)、[96 灯实验](results/full/full.csv)、[Bear 分帧实验](results/full/full_bear_sensitivity.csv)和[少灯汇总](results/subsets/subsets_summary.csv)。
 
 | 实验 | 结果 |
 |---|---|

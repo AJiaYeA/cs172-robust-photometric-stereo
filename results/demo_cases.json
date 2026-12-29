@@ -1,5 +1,5 @@
 {
-  "note": "Pixels are the worst foreground pixels (max angular error) in each case.",
+  "note": "Pixels maximize the indicated angular error change vs LS among direct estimates.",
   "improved": [
     {
       "object": "Reading",
@@ -8,9 +8,9 @@
       "method": "B",
       "q": "0.20",
       "delta": 5.85572313,
-      "x": 371,
-      "y": 346,
-      "pixel_error": 134.71446780327403
+      "x": 287,
+      "y": 280,
+      "pixel_error": 35.91188836585585
     },
     {
       "object": "Cow",
@@ -19,9 +19,9 @@
       "method": "B_strong",
       "q": "0.40",
       "delta": 10.38243698,
-      "x": 216,
-      "y": 252,
-      "pixel_error": 100.2017103657272
+      "x": 262,
+      "y": 335,
+      "pixel_error": 27.067731461177885
     },
     {
       "object": "Reading",
@@ -30,42 +30,45 @@
       "method": "C",
       "q": "GM-IRLS",
       "delta": 6.32331343,
-      "x": 371,
-      "y": 346,
-      "pixel_error": 136.30303102182253
+      "x": 287,
+      "y": 280,
+      "pixel_error": 22.822014595003036
     },
     {
       "object": "Harvest",
       "K": 6,
-      "trial": 1,
+      "trial": 9,
       "method": "B",
       "q": "0.20",
-      "delta": 0.884101849,
-      "x": 396,
-      "y": 304,
-      "pixel_error": 162.63319779582667
+      "delta": 0.80779158,
+      "mean_delta": 0.884101849,
+      "x": 234,
+      "y": 195,
+      "pixel_error": 23.832151031328337
     },
     {
       "object": "Reading",
       "K": 12,
-      "trial": 1,
+      "trial": 3,
       "method": "B",
       "q": "0.20",
-      "delta": 3.539772007,
-      "x": 387,
-      "y": 339,
-      "pixel_error": 154.6832367780994
+      "delta": 3.53995511,
+      "mean_delta": 3.539772007,
+      "x": 317,
+      "y": 252,
+      "pixel_error": 6.508011472035401
     },
     {
       "object": "Cow",
       "K": 12,
-      "trial": 1,
-      "method": "B",
+      "trial": 6,
+      "method": "B_strong",
       "q": "0.40",
-      "delta": 2.2568496070000004,
-      "x": 227,
-      "y": 330,
-      "pixel_error": 124.36166009344802
+      "delta": 2.11119616,
+      "mean_delta": 2.2568496070000004,
+      "x": 263,
+      "y": 334,
+      "pixel_error": 9.013859479873123
     }
   ],
   "degraded": [
@@ -76,9 +79,9 @@
       "method": "B_strong",
       "q": "0.40",
       "delta": -1.29155301,
-      "x": 306,
-      "y": 350,
-      "pixel_error": 106.65044547371211
+      "x": 347,
+      "y": 349,
+      "pixel_error": 93.70440361845502
     },
     {
       "object": "Bear",
@@ -86,7 +89,8 @@
       "trial": 1,
       "method": "B",
       "q": "0.20",
-      "delta": -1.7128633560000002,
+      "delta": -1.75131022,
+      "mean_delta": -1.7128633560000002,
       "x": 358,
       "y": 222,
       "pixel_error": 157.2405665149067
@@ -94,13 +98,14 @@
     {
       "object": "Bear",
       "K": 12,
-      "trial": 1,
-      "method": "B",
+      "trial": 2,
+      "method": "B_strong",
       "q": "0.40",
-      "delta": -4.116663966,
-      "x": 210,
-      "y": 357,
-      "pixel_error": 111.46093660373184
+      "delta": -5.26304275,
+      "mean_delta": -4.116663966,
+      "x": 298,
+      "y": 245,
+      "pixel_error": 148.662569973764
     }
   ]
 }

@@ -1,4 +1,4 @@
-"""Stage 7: local Streamlit demo for robust photometric stereo.
+r"""Stage 7: local Streamlit demo for robust photometric stereo.
 
 Run:  .\.venv\Scripts\python.exe -m streamlit run app.py
 """
@@ -216,10 +216,12 @@ def current_metrics(name: str, K: int, trial: int, method: str) -> dict | None:
         }
     frame = load_subsets_csv()
     light_set = "random_retain" if method == "R" else "prefix"
+    # Subset rows distinguish the two trimming levels by q alone.
+    csv_method = "B" if method == "B_strong" else method
     q = Q_OF[method]
     rows = frame[
         (frame["object"] == name) & (frame["K"] == K)
-        & (frame["trial"] == trial) & (frame["method"] == method)
+        & (frame["trial"] == trial) & (frame["method"] == csv_method)
         & (frame["q"] == q) & (frame["light_set"] == light_set)
     ]
     if rows.empty:
@@ -256,34 +258,28 @@ for tag in ("improved", "degraded"):
         case_labels.append(label)
         case_lookup[label] = c
 
+
+def apply_case():
+    case = case_lookup.get(st.session_state["preset"])
+    if case:
+        st.session_state.update(sel_name=case["object"], sel_K=case["K"],
+                                sel_trial=case["trial"], sel_method=case["method"],
+                                px=case["x"], py=case["y"])
+
+
+def select_manual():
+    st.session_state["preset"] = case_labels[0]
+
+
 with st.sidebar:
     st.header("选择")
-    case_choice = st.selectbox("预设案例（自动切换）", case_labels, index=0)
-
-    if case_choice in case_lookup:
-        c = case_lookup[case_choice]
-        default_name = c["object"] if c["object"] in OBJECTS else OBJECTS[0]
-        default_K = int(c["K"]) if int(c["K"]) in SIZES else 96
-        default_trial = int(c["trial"])
-        default_method = c["method"] if c["method"] in METHODS else "A"
-        st.session_state["px"] = int(c["x"])
-        st.session_state["py"] = int(c["y"])
-    else:
-        default_name = st.session_state.get("sel_name", OBJECTS[0])
-        default_K = st.session_state.get("sel_K", 96)
-        default_trial = st.session_state.get("sel_trial", 1)
-        default_method = st.session_state.get("sel_method", "A")
-
-    name = st.selectbox("物体", list(OBJECTS), index=list(OBJECTS).index(default_name))
-    K = st.selectbox("灯数 K", list(SIZES), index=list(SIZES).index(default_K))
-    trial = st.slider("试次（排列）", 1, 10, default_trial, disabled=(K == 96))
-    method = st.radio("方法", list(METHODS),
-                      index=list(METHODS).index(default_method),
-                      format_func=lambda m: METHOD_TITLE[m])
-    st.session_state["sel_name"] = name
-    st.session_state["sel_K"] = K
-    st.session_state["sel_trial"] = trial
-    st.session_state["sel_method"] = method
+    st.selectbox("预设案例（自动切换）", case_labels, key="preset", on_change=apply_case)
+    name = st.selectbox("物体", list(OBJECTS), key="sel_name", on_change=select_manual)
+    K = st.selectbox("灯数 K", list(SIZES), key="sel_K", on_change=select_manual)
+    trial = st.slider("试次（排列）", 1, 10, key="sel_trial",
+                      disabled=(K == 96), on_change=select_manual)
+    method = st.radio("方法", list(METHODS), key="sel_method",
+                      format_func=lambda m: METHOD_TITLE[m], on_change=select_manual)
 
     st.divider()
     st.caption("单次结果看选定试次；多次抽样均值见下方“抽样统计”。")
@@ -335,14 +331,14 @@ with p8:
         st.info("当前方法为 A，误差图见左上“误差 · A”。切换方法可查看对应误差图。")
 
 st.divider()
-st.subheader("点击像素 → 追溯单盏灯")
+st.subheader("选择像素 → 追溯单盏灯")
 
 c1, c2, c3 = st.columns([1, 1, 2])
 x = c1.number_input("x（列，零基）", 0, 611,
-                    int(st.session_state.get("px", 308)))
+                    value=308, key="px", on_change=select_manual)
 y = c2.number_input("y（行，零基）", 0, 511,
-                    int(st.session_state.get("py", 264)))
-st.session_state["px"], st.session_state["py"] = x, y
+                    value=264, key="py", on_change=select_manual)
+
 st.caption(f"当前：{name} · {K} 灯 · 试次 {trial} · 方法 {METHOD_TITLE[method]}")
 
 index_map = mask_index_cached(name)
